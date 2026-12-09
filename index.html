@@ -70,7 +70,8 @@ body {
   font-weight: 900;
 }
 
-.buy-btn, .whatsapp-btn {
+.buy-btn,
+.download-btn {
   display: block;
   width: 100%;
   padding: 16px;
@@ -84,7 +85,8 @@ body {
   text-decoration: none;
 }
 
-.buy-btn:active, .whatsapp-btn:active {
+.buy-btn:active,
+.download-btn:active {
   transform: scale(.98);
 }
 
@@ -161,10 +163,10 @@ body {
   border-radius: 10px;
 }
 
-.whatsapp-btn {
-  background: #18a957;
+.download-btn {
+  background: #159447;
   margin-top: 18px;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .small-note {
@@ -212,7 +214,7 @@ body {
 
     <div class="amount">₹149</div>
 
-    <!-- YOUR PHONEPE QR -->
+    <!-- PHONEPE QR CODE -->
     <img
       class="qr-image"
       src="https://i.ibb.co/FqC8fWr2/MY-QR-PAGE-Account-QRCodeslice-small-finance-bank-2333-LIGHT-THEME.png"
@@ -220,7 +222,7 @@ body {
     >
 
     <p><strong>नाम: Prince Maddheshiya</strong></p>
-    <p>पेमेंट करने के बाद नीचे अपनी जानकारी भरें।</p>
+    <p>पेमेंट करने के बाद अपनी जानकारी भरें।</p>
 
     <div class="form-area">
 
@@ -242,17 +244,10 @@ body {
         required
       >
 
-      <label for="transactionId">UPI Transaction ID</label>
-      <input
-        type="text"
-        id="transactionId"
-        placeholder="Transaction ID लिखें"
-        required
-      >
-
       <label for="paymentScreenshot">
         पेमेंट स्क्रीनशॉट चुनें
       </label>
+
       <input
         type="file"
         id="paymentScreenshot"
@@ -261,14 +256,15 @@ body {
 
       <img id="preview" alt="Payment Screenshot Preview">
 
-      <button class="whatsapp-btn" onclick="sendWhatsApp()">
-        WhatsApp पर जानकारी भेजें
+      <!-- DOWNLOAD BUTTON -->
+      <button class="download-btn" onclick="sendWhatsApp()">
+        DOWNLOAD
       </button>
 
       <p class="small-note">
-        WhatsApp खुलने पर अपना पेमेंट स्क्रीनशॉट मैसेज में
-        खुद Attach करके Send करें। पेमेंट की पुष्टि होने के बाद ही
-        ऑर्डर को सफल माना जाएगा।
+        बटन दबाने के बाद WhatsApp खुलेगा।
+        अपना पेमेंट स्क्रीनशॉट वहाँ खुद Attach करके Send करें।
+        पेमेंट की पुष्टि होने के बाद ही ऑर्डर सफल माना जाएगा।
       </p>
 
     </div>
@@ -277,10 +273,13 @@ body {
 </div>
 
 <script>
-/* 5 MINUTE RESTART TIMER */
+
+/* 5 MINUTE AUTO RESTART TIMER */
+
 let remainingTime = 300;
 
 function updateTimer() {
+
   const minutes = Math.floor(remainingTime / 60);
   const seconds = remainingTime % 60;
 
@@ -300,8 +299,11 @@ setInterval(updateTimer, 1000);
 
 
 /* SHOW PAYMENT SECTION */
+
 function showPayment() {
+
   const box = document.getElementById("paymentBox");
+
   box.style.display = "block";
 
   box.scrollIntoView({
@@ -312,12 +314,15 @@ function showPayment() {
 
 
 /* SCREENSHOT PREVIEW */
+
 document.getElementById("paymentScreenshot")
 .addEventListener("change", function() {
+
   const file = this.files[0];
   const preview = document.getElementById("preview");
 
   if (file) {
+
     if (!file.type.startsWith("image/")) {
       alert("कृपया इमेज स्क्रीनशॉट चुनें।");
       this.value = "";
@@ -337,7 +342,8 @@ document.getElementById("paymentScreenshot")
 });
 
 
-/* SEND CUSTOMER DETAILS TO WHATSAPP */
+/* WHATSAPP DETAILS */
+
 function sendWhatsApp() {
 
   const name =
@@ -346,24 +352,21 @@ function sendWhatsApp() {
   const phone =
     document.getElementById("customerPhone").value.trim();
 
-  const transaction =
-    document.getElementById("transactionId").value.trim();
-
   const screenshot =
     document.getElementById("paymentScreenshot").files[0];
 
-  if (!name || !phone || !transaction) {
-    alert("कृपया नाम, मोबाइल नंबर और Transaction ID भरें।");
+  if (!name || !phone) {
+    alert("कृपया अपना नाम और मोबाइल नंबर भरें।");
     return;
   }
 
   if (!/^[6-9][0-9]{9}$/.test(phone)) {
-    alert("कृपया सही 10 अंकों का भारतीय मोबाइल नंबर डालें।");
+    alert("कृपया सही 10 अंकों का मोबाइल नंबर डालें।");
     return;
   }
 
   if (!screenshot) {
-    alert("कृपया पेमेंट स्क्रीनशॉट भी चुनें।");
+    alert("कृपया पेमेंट स्क्रीनशॉट चुनें।");
     return;
   }
 
@@ -371,9 +374,8 @@ function sendWhatsApp() {
     "FITSTART EBOOK PAYMENT DETAILS\n\n" +
     "Customer Name: " + name + "\n" +
     "Customer Mobile: " + phone + "\n" +
-    "Amount: Rs.149\n" +
-    "UPI Transaction ID: " + transaction + "\n\n" +
-    "Payment Screenshot: I will attach it in this WhatsApp chat.\n\n" +
+    "Amount: Rs.149\n\n" +
+    "Payment Screenshot I will attach separately.\n" +
     "Please verify my payment.";
 
   const whatsappNumber = "918572948342";
@@ -384,6 +386,7 @@ function sendWhatsApp() {
 
   window.open(whatsappURL, "_blank");
 }
+
 </script>
 
 </body>
