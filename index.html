@@ -3,98 +3,175 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Weight Loss Ebook ₹149 | FITSTART</title>
+<title>FITSTART Weight Loss Ebook</title>
 
 <style>
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 body {
   font-family: Arial, sans-serif;
-  background: #f4fff6;
-  color: #173b25;
-  text-align: center;
-  padding: 18px 14px 35px;
+  background: #f3fff6;
+  color: #183c27;
+  padding: 16px;
 }
 
 .container {
-  max-width: 500px;
+  max-width: 480px;
   margin: auto;
+  text-align: center;
 }
 
 .banner {
   width: 100%;
   display: block;
-  border-radius: 15px;
-  box-shadow: 0 6px 20px #00000020;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px #0002;
 }
 
 .timer-box {
-  margin: 22px 0 15px;
-  padding: 17px;
-  background: #e2ffe9;
-  border: 2px solid #20a653;
-  border-radius: 14px;
+  margin: 20px 0 12px;
+  background: #e2ffea;
+  border: 2px solid #1b9b4d;
+  border-radius: 13px;
+  padding: 14px;
 }
 
 .timer-heading {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: bold;
-  color: #176c36;
-  margin-bottom: 5px;
+  color: #176b36;
 }
 
 #countdown {
-  font-size: 40px;
+  font-size: 38px;
   font-weight: 900;
-  color: #07863c;
+  color: #07843c;
   letter-spacing: 4px;
 }
 
 .price {
-  margin: 18px 0;
+  margin: 16px 0;
 }
 
 .old-price {
   color: #888;
-  font-size: 19px;
   text-decoration: line-through;
+  font-size: 19px;
   margin-right: 8px;
 }
 
 .new-price {
-  color: #07863c;
+  color: #07843c;
   font-size: 37px;
   font-weight: 900;
 }
 
-.buy-btn {
+.buy-btn, .whatsapp-btn {
   display: block;
   width: 100%;
-  padding: 17px;
-  border: none;
-  border-radius: 12px;
+  padding: 16px;
   background: linear-gradient(90deg, #07863c, #24b85c);
   color: white;
-  font-size: 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 19px;
   font-weight: bold;
-  text-decoration: none;
-  box-shadow: 0 6px 15px #07863c40;
   cursor: pointer;
+  text-decoration: none;
 }
 
-.buy-btn:active {
+.buy-btn:active, .whatsapp-btn:active {
   transform: scale(.98);
 }
 
-.note {
-  color: #718078;
-  font-size: 12px;
-  margin-top: 13px;
+.payment-box {
+  display: none;
+  margin-top: 22px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #d6efdd;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px #0001;
+}
+
+.payment-box h2 {
+  color: #087d3a;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.payment-box p {
+  font-size: 14px;
+  color: #52665a;
+  margin-bottom: 12px;
+}
+
+.qr-image {
+  width: 100%;
+  max-width: 270px;
+  display: block;
+  margin: 12px auto;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.amount {
+  font-size: 29px;
+  font-weight: 900;
+  color: #07843c;
+  margin: 10px;
+}
+
+.form-area {
+  margin-top: 18px;
+  text-align: left;
+}
+
+.form-area label {
+  display: block;
+  margin: 12px 0 5px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.form-area input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbdccf;
+  border-radius: 9px;
+  font-size: 15px;
+  background: #fbfffc;
+}
+
+.form-area input[type="file"] {
+  background: white;
+  font-size: 13px;
+}
+
+#preview {
+  display: none;
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  margin-top: 12px;
+  border-radius: 10px;
+}
+
+.whatsapp-btn {
+  background: #18a957;
+  margin-top: 18px;
+  font-size: 16px;
+}
+
+.small-note {
+  font-size: 12px !important;
+  color: #78877d !important;
+  margin-top: 12px;
+  line-height: 1.5;
 }
 </style>
 </head>
@@ -103,16 +180,16 @@ body {
 
 <div class="container">
 
-  <!-- YOUR BANNER IMAGE -->
+  <!-- BANNER IMAGE -->
   <img
     class="banner"
     src="https://i.ibb.co/8gZ7fsvm/file-000000009d008246aa5a4f810d56c22d.png"
-    alt="Weight Loss Ebook Banner"
+    alt="FITSTART Weight Loss Ebook"
   >
 
-  <!-- 5 MINUTE RESTART TIMER -->
+  <!-- TIMER -->
   <div class="timer-box">
-    <div class="timer-heading">⏱️ आपका काउंटडाउन</div>
+    <div class="timer-heading">⏱️ काउंटडाउन</div>
     <div id="countdown">05:00</div>
   </div>
 
@@ -123,18 +200,85 @@ body {
   </div>
 
   <!-- BUY BUTTON -->
-  <button class="buy-btn" onclick="alert('Payment link जल्द जोड़ा जाएगा!')">
+  <button class="buy-btn" onclick="showPayment()">
     BUY NOW – ₹149
   </button>
 
-  <p class="note">
-    Digital Ebook | FITSTART
-  </p>
+  <!-- PAYMENT SECTION -->
+  <div class="payment-box" id="paymentBox">
+
+    <h2>पेमेंट करें</h2>
+    <p>नीचे दिए गए PhonePe QR कोड को स्कैन करके ₹149 का पेमेंट करें।</p>
+
+    <div class="amount">₹149</div>
+
+    <!-- YOUR PHONEPE QR -->
+    <img
+      class="qr-image"
+      src="https://i.ibb.co/FqC8fWr2/MY-QR-PAGE-Account-QRCodeslice-small-finance-bank-2333-LIGHT-THEME.png"
+      alt="PhonePe Payment QR Code"
+    >
+
+    <p><strong>नाम: Prince Maddheshiya</strong></p>
+    <p>पेमेंट करने के बाद नीचे अपनी जानकारी भरें।</p>
+
+    <div class="form-area">
+
+      <label for="customerName">आपका नाम</label>
+      <input
+        type="text"
+        id="customerName"
+        placeholder="अपना नाम लिखें"
+        required
+      >
+
+      <label for="customerPhone">आपका मोबाइल नंबर</label>
+      <input
+        type="tel"
+        id="customerPhone"
+        placeholder="10 अंकों का मोबाइल नंबर"
+        maxlength="10"
+        inputmode="numeric"
+        required
+      >
+
+      <label for="transactionId">UPI Transaction ID</label>
+      <input
+        type="text"
+        id="transactionId"
+        placeholder="Transaction ID लिखें"
+        required
+      >
+
+      <label for="paymentScreenshot">
+        पेमेंट स्क्रीनशॉट चुनें
+      </label>
+      <input
+        type="file"
+        id="paymentScreenshot"
+        accept="image/*"
+      >
+
+      <img id="preview" alt="Payment Screenshot Preview">
+
+      <button class="whatsapp-btn" onclick="sendWhatsApp()">
+        WhatsApp पर जानकारी भेजें
+      </button>
+
+      <p class="small-note">
+        WhatsApp खुलने पर अपना पेमेंट स्क्रीनशॉट मैसेज में
+        खुद Attach करके Send करें। पेमेंट की पुष्टि होने के बाद ही
+        ऑर्डर को सफल माना जाएगा।
+      </p>
+
+    </div>
+  </div>
 
 </div>
 
 <script>
-let remainingTime = 5 * 60;
+/* 5 MINUTE RESTART TIMER */
+let remainingTime = 300;
 
 function updateTimer() {
   const minutes = Math.floor(remainingTime / 60);
@@ -147,12 +291,99 @@ function updateTimer() {
   remainingTime--;
 
   if (remainingTime < 0) {
-    remainingTime = 5 * 60;
+    remainingTime = 300;
   }
 }
 
 updateTimer();
 setInterval(updateTimer, 1000);
+
+
+/* SHOW PAYMENT SECTION */
+function showPayment() {
+  const box = document.getElementById("paymentBox");
+  box.style.display = "block";
+
+  box.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+
+/* SCREENSHOT PREVIEW */
+document.getElementById("paymentScreenshot")
+.addEventListener("change", function() {
+  const file = this.files[0];
+  const preview = document.getElementById("preview");
+
+  if (file) {
+    if (!file.type.startsWith("image/")) {
+      alert("कृपया इमेज स्क्रीनशॉट चुनें।");
+      this.value = "";
+      preview.style.display = "none";
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+      preview.src = event.target.result;
+      preview.style.display = "block";
+    };
+
+    reader.readAsDataURL(file);
+  }
+});
+
+
+/* SEND CUSTOMER DETAILS TO WHATSAPP */
+function sendWhatsApp() {
+
+  const name =
+    document.getElementById("customerName").value.trim();
+
+  const phone =
+    document.getElementById("customerPhone").value.trim();
+
+  const transaction =
+    document.getElementById("transactionId").value.trim();
+
+  const screenshot =
+    document.getElementById("paymentScreenshot").files[0];
+
+  if (!name || !phone || !transaction) {
+    alert("कृपया नाम, मोबाइल नंबर और Transaction ID भरें।");
+    return;
+  }
+
+  if (!/^[6-9][0-9]{9}$/.test(phone)) {
+    alert("कृपया सही 10 अंकों का भारतीय मोबाइल नंबर डालें।");
+    return;
+  }
+
+  if (!screenshot) {
+    alert("कृपया पेमेंट स्क्रीनशॉट भी चुनें।");
+    return;
+  }
+
+  const message =
+    "FITSTART EBOOK PAYMENT DETAILS\n\n" +
+    "Customer Name: " + name + "\n" +
+    "Customer Mobile: " + phone + "\n" +
+    "Amount: Rs.149\n" +
+    "UPI Transaction ID: " + transaction + "\n\n" +
+    "Payment Screenshot: I will attach it in this WhatsApp chat.\n\n" +
+    "Please verify my payment.";
+
+  const whatsappNumber = "918572948342";
+
+  const whatsappURL =
+    "https://wa.me/" + whatsappNumber +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+}
 </script>
 
 </body>
